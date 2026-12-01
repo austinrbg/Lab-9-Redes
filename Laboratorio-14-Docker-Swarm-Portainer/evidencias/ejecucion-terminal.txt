@@ -1,0 +1,512 @@
+2026-12-01T17:44:47-05:00
+ Image postgres:13-alpine Pulling 
+ a8d05d343dd2 Pulling fs layer 0B
+ 4f08f7c06c53 Pulling fs layer 0B
+ 14981f3a93ca Pulling fs layer 0B
+ dbb6b142b9ce Pulling fs layer 0B
+ a64d9570aeee Pulling fs layer 0B
+ 74c6de8827e1 Pulling fs layer 0B
+ 2d35ebdb57d9 Pulling fs layer 0B
+ 191ad9697389 Pulling fs layer 0B
+ e62b4937bf7f Pulling fs layer 0B
+ 0e6c5d8eab6d Pulling fs layer 0B
+ fe7ec1f85969 Pulling fs layer 0B
+ 66872e5aa49c Download complete 0B
+ a8d05d343dd2 Download complete 0B
+ fe7ec1f85969 Download complete 0B
+ be6f4d070bb8 Download complete 0B
+ 4f08f7c06c53 Download complete 0B
+ 2d35ebdb57d9 Downloading 1.049MB
+ 2d35ebdb57d9 Downloading 1.049MB
+ 2d35ebdb57d9 Downloading 1.049MB
+ 2d35ebdb57d9 Downloading 1.049MB
+ 14981f3a93ca Downloading 1.049MB
+ 2d35ebdb57d9 Downloading 2.097MB
+ 14981f3a93ca Downloading 1.049MB
+ 2d35ebdb57d9 Downloading 2.097MB
+ 14981f3a93ca Downloading 2.097MB
+ 2d35ebdb57d9 Download complete 0B
+ 2d35ebdb57d9 Extracting 1B
+ 14981f3a93ca Downloading 3.146MB
+ 2d35ebdb57d9 Extracting 1B
+ 14981f3a93ca Downloading 4.194MB
+ 2d35ebdb57d9 Pull complete 0B
+ 14981f3a93ca Downloading 5.243MB
+ dbb6b142b9ce Download complete 0B
+ 14981f3a93ca Downloading 5.243MB
+ 14981f3a93ca Downloading 6.291MB
+ 14981f3a93ca Downloading 7.34MB
+ 14981f3a93ca Downloading 8.389MB
+ 14981f3a93ca Downloading 8.389MB
+ 14981f3a93ca Downloading 9.437MB
+ 14981f3a93ca Downloading 10.49MB
+ 14981f3a93ca Downloading 11.53MB
+ 14981f3a93ca Downloading 11.53MB
+ 14981f3a93ca Downloading 11.53MB
+ 14981f3a93ca Downloading 11.53MB
+ 14981f3a93ca Downloading 12.58MB
+ 191ad9697389 Download complete 0B
+ e62b4937bf7f Download complete 0B
+ 14981f3a93ca Downloading 13.63MB
+ 14981f3a93ca Downloading 13.63MB
+ 14981f3a93ca Downloading 14.68MB
+ a64d9570aeee Download complete 0B
+ a64d9570aeee Pull complete 0B
+ 14981f3a93ca Downloading 15.73MB
+ dbb6b142b9ce Pull complete 0B
+ 191ad9697389 Pull complete 0B
+ 14981f3a93ca Downloading 16.78MB
+ 4f08f7c06c53 Pull complete 0B
+ 0e6c5d8eab6d Downloading 168B
+ 14981f3a93ca Downloading 17.83MB
+ 0e6c5d8eab6d Download complete 0B
+ 14981f3a93ca Downloading 18.87MB
+ 14981f3a93ca Downloading 19.92MB
+ 14981f3a93ca Downloading 19.92MB
+ 74c6de8827e1 Download complete 0B
+ 14981f3a93ca Downloading 20.97MB
+ 14981f3a93ca Downloading 22.02MB
+ 14981f3a93ca Downloading 23.07MB
+ 14981f3a93ca Downloading 23.07MB
+ 14981f3a93ca Downloading 24.12MB
+ 14981f3a93ca Downloading 24.12MB
+ 14981f3a93ca Downloading 25.17MB
+ 14981f3a93ca Downloading 26.21MB
+ 14981f3a93ca Downloading 26.21MB
+ 14981f3a93ca Downloading 27.26MB
+ 14981f3a93ca Downloading 27.26MB
+ 14981f3a93ca Downloading 29.36MB
+ 14981f3a93ca Downloading 29.36MB
+ 14981f3a93ca Downloading 30.41MB
+ 14981f3a93ca Downloading 30.41MB
+ 14981f3a93ca Downloading 31.46MB
+ 14981f3a93ca Downloading 32.51MB
+ 14981f3a93ca Downloading 33.55MB
+ 14981f3a93ca Downloading 33.55MB
+ 14981f3a93ca Downloading 34.6MB
+ 14981f3a93ca Downloading 35.65MB
+ 14981f3a93ca Downloading 36.7MB
+ 14981f3a93ca Downloading 37.75MB
+ 14981f3a93ca Downloading 37.75MB
+ 14981f3a93ca Downloading 37.75MB
+ 14981f3a93ca Downloading 39.85MB
+ 14981f3a93ca Downloading 39.85MB
+ 14981f3a93ca Downloading 40.89MB
+ 14981f3a93ca Downloading 40.89MB
+ 14981f3a93ca Downloading 40.89MB
+ 14981f3a93ca Downloading 40.89MB
+ 14981f3a93ca Downloading 42.99MB
+ 14981f3a93ca Downloading 44.04MB
+ 14981f3a93ca Downloading 45.09MB
+ 14981f3a93ca Downloading 45.09MB
+ 14981f3a93ca Downloading 46.14MB
+ 14981f3a93ca Downloading 46.14MB
+ 14981f3a93ca Downloading 47.19MB
+ 14981f3a93ca Downloading 48.23MB
+ 14981f3a93ca Downloading 49.28MB
+ 14981f3a93ca Downloading 49.28MB
+ 14981f3a93ca Downloading 50.33MB
+ 14981f3a93ca Downloading 50.33MB
+ 14981f3a93ca Downloading 51.38MB
+ 14981f3a93ca Downloading 52.43MB
+ 14981f3a93ca Downloading 52.43MB
+ 14981f3a93ca Downloading 52.43MB
+ 14981f3a93ca Downloading 53.48MB
+ 14981f3a93ca Downloading 53.48MB
+ 14981f3a93ca Downloading 53.48MB
+ 14981f3a93ca Downloading 54.53MB
+ 14981f3a93ca Downloading 55.57MB
+ 14981f3a93ca Downloading 56.62MB
+ 14981f3a93ca Downloading 57.67MB
+ 14981f3a93ca Downloading 57.67MB
+ 14981f3a93ca Downloading 58.72MB
+ 14981f3a93ca Downloading 59.77MB
+ 14981f3a93ca Downloading 60.82MB
+ 14981f3a93ca Downloading 61.87MB
+ 14981f3a93ca Downloading 62.91MB
+ 14981f3a93ca Downloading 63.96MB
+ 14981f3a93ca Downloading 65.01MB
+ 14981f3a93ca Downloading 65.01MB
+ 14981f3a93ca Downloading 66.06MB
+ 14981f3a93ca Downloading 67.11MB
+ 14981f3a93ca Downloading 67.11MB
+ 14981f3a93ca Downloading 68.16MB
+ 14981f3a93ca Downloading 68.16MB
+ 14981f3a93ca Downloading 68.16MB
+ 14981f3a93ca Downloading 69.21MB
+ 14981f3a93ca Downloading 69.21MB
+ 14981f3a93ca Downloading 70.25MB
+ 14981f3a93ca Downloading 70.25MB
+ 14981f3a93ca Downloading 70.25MB
+ 14981f3a93ca Downloading 70.25MB
+ 14981f3a93ca Downloading 70.25MB
+ 14981f3a93ca Downloading 71.3MB
+ 14981f3a93ca Downloading 72.35MB
+ 14981f3a93ca Downloading 73.4MB
+ 14981f3a93ca Downloading 74.45MB
+ 14981f3a93ca Downloading 75.5MB
+ 14981f3a93ca Downloading 75.5MB
+ 14981f3a93ca Downloading 76.55MB
+ 14981f3a93ca Downloading 77.59MB
+ 14981f3a93ca Downloading 78.64MB
+ 14981f3a93ca Downloading 78.64MB
+ 14981f3a93ca Downloading 79.69MB
+ 14981f3a93ca Downloading 80.74MB
+ 14981f3a93ca Downloading 81.79MB
+ 14981f3a93ca Downloading 81.79MB
+ 14981f3a93ca Downloading 82.84MB
+ 14981f3a93ca Downloading 83.89MB
+ 14981f3a93ca Downloading 84.93MB
+ 14981f3a93ca Downloading 85.98MB
+ 14981f3a93ca Downloading 87.03MB
+ 14981f3a93ca Downloading 88.08MB
+ 14981f3a93ca Downloading 89.13MB
+ 14981f3a93ca Downloading 90.18MB
+ 14981f3a93ca Downloading 90.18MB
+ 14981f3a93ca Downloading 91.23MB
+ 14981f3a93ca Downloading 91.23MB
+ 14981f3a93ca Downloading 91.23MB
+ 14981f3a93ca Downloading 92.27MB
+ 14981f3a93ca Downloading 93.32MB
+ 14981f3a93ca Downloading 94.37MB
+ 14981f3a93ca Downloading 94.37MB
+ 14981f3a93ca Downloading 95.42MB
+ 14981f3a93ca Downloading 96.47MB
+ 14981f3a93ca Downloading 96.47MB
+ 14981f3a93ca Downloading 97.52MB
+ 14981f3a93ca Downloading 98.57MB
+ 14981f3a93ca Downloading 99.61MB
+ 14981f3a93ca Downloading 100.7MB
+ 14981f3a93ca Downloading 102MB
+ 14981f3a93ca Downloading 102MB
+ 14981f3a93ca Download complete 0B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 1B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 2B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 14981f3a93ca Extracting 3B
+ 74c6de8827e1 Pull complete 0B
+ 14981f3a93ca Pull complete 0B
+ e62b4937bf7f Pull complete 0B
+ 0e6c5d8eab6d Pull complete 0B
+ a8d05d343dd2 Pull complete 0B
+ fe7ec1f85969 Pull complete 0B
+ Image postgres:13-alpine Pulled 
+ Network lab14-plano_plana Creating 
+ Volume lab14-plano_db_data_planos Creating 
+ Volume lab14-plano_db_data_planos Creating 
+ Network lab14-plano_plana Creating 
+ Volume lab14-plano_db_data_planos Created 
+ Volume lab14-plano_db_data_planos Created 
+ Network lab14-plano_plana Created 
+ Network lab14-plano_plana Created 
+ Container web-planos Creating 
+ Container db-planos Creating 
+ Container web-planos Created 
+ Container db-planos Created 
+ Container web-planos Starting 
+ Container db-planos Starting 
+ Container web-planos Started 
+ Container db-planos Started 
+NAME         IMAGE                COMMAND                  SERVICE   CREATED        STATUS                  PORTS
+db-planos    postgres:13-alpine   "docker-entrypoint.s…"   db        1 second ago   Up Less than a second   5432/tcp
+web-planos   nginx:alpine         "/docker-entrypoint.…"   web       1 second ago   Up Less than a second   127.0.0.1:8081->80/tcp
+=== Red plana verificada después de que PostgreSQL terminó de arrancar ===
+2026-12-01T17:45:58-05:00
+172.19.0.3        db  db
+web alcanza db (inseguro)
+web plana -> 200
+=== Despliegue red segmentada ===
+ Image 4km3/dnsmasq:2.85-r2 Pulling 
+ 9a074d01b970 Pulling fs layer 0B
+ f7dab3ab2d6e Pulling fs layer 0B
+ dbf7f64c48a7 Download complete 0B
+ f7dab3ab2d6e Downloading 1.049MB
+ f7dab3ab2d6e Downloading 1.049MB
+ f7dab3ab2d6e Downloading 2.097MB
+ f7dab3ab2d6e Download complete 0B
+ f7dab3ab2d6e Extracting 1B
+ f7dab3ab2d6e Pull complete 0B
+ 9a074d01b970 Download complete 0B
+ 9a074d01b970 Pull complete 0B
+ Image 4km3/dnsmasq:2.85-r2 Pulled 
+time="2026-12-01T17:46:05-05:00" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image lab14-segmentado-api Building 
+ Image lab14-segmentado-api Building 
+Sending build context to Docker daemon  23.84kB
+Step 1/11 : FROM python:3.9-alpine
+3.9-alpine: Pulling from library/python
+
+[1A[2K9806928fa0da: Pulling fs layer [1B
+[1A[2K2d35ebdb57d9: Pulling fs layer [1B
+[1A[2K27711589a568: Pulling fs layer [1B
+[1A[2Kc9008197b8dd: Pulling fs layer [1B[3A[2K2d35ebdb57d9: Already exists [3B
+[1A[2K31b532b960c3: Download complete [1B[5A[2K9806928fa0da: Download complete [5B
+[1A[2K7b63db4652f3: Download complete [1B[3A[2Kc9008197b8dd: Download complete [3B[3A[2Kc9008197b8dd: Extracting 1 s[3B[3A[2Kc9008197b8dd: Pull complete [3B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [===>                                               ]  1.049MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [======>                                            ]  2.097MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [==========>                                        ]  3.146MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=============>                                     ]  4.194MB/15.4MB[4B[4A[2K27711589a568: Downloading [=================>                                 ]  5.243MB/15.4MB[4B[4A[2K27711589a568: Downloading [=================>                                 ]  5.243MB/15.4MB[4B[4A[2K27711589a568: Downloading [=================>                                 ]  5.243MB/15.4MB[4B[4A[2K27711589a568: Downloading [=================>                                 ]  5.243MB/15.4MB[4B[4A[2K27711589a568: Downloading [=================>                                 ]  5.243MB/15.4MB[4B[4A[2K27711589a568: Downloading [=================>                                 ]  5.243MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [====================>                              ]  6.291MB/15.4MB[4B[4A[2K27711589a568: Downloading [=======================>                           ]   7.34MB/15.4MB[4B[4A[2K27711589a568: Downloading [=======================>                           ]   7.34MB/15.4MB[4B[4A[2K27711589a568: Downloading [=======================>                           ]   7.34MB/15.4MB[4B[4A[2K27711589a568: Downloading [=======================>                           ]   7.34MB/15.4MB[4B[4A[2K27711589a568: Downloading [=======================>                           ]   7.34MB/15.4MB[4B[4A[2K27711589a568: Downloading [=======================>                           ]   7.34MB/15.4MB[4B[4A[2K27711589a568: Downloading [===========================>                       ]  8.389MB/15.4MB[4B[4A[2K27711589a568: Downloading [===========================>                       ]  8.389MB/15.4MB[4B[4A[2K27711589a568: Downloading [===========================>                       ]  8.389MB/15.4MB[4B[4A[2K27711589a568: Downloading [===========================>                       ]  8.389MB/15.4MB[4B[4A[2K27711589a568: Downloading [===========================>                       ]  8.389MB/15.4MB[4B[4A[2K27711589a568: Downloading [==============================>                    ]  9.437MB/15.4MB[4B[4A[2K27711589a568: Downloading [==============================>                    ]  9.437MB/15.4MB[4B[4A[2K27711589a568: Downloading [==============================>                    ]  9.437MB/15.4MB[4B[4A[2K27711589a568: Downloading [==============================>                    ]  9.437MB/15.4MB[4B[4A[2K27711589a568: Downloading [==============================>                    ]  9.437MB/15.4MB[4B[4A[2K27711589a568: Downloading [==================================>                ]  10.49MB/15.4MB[4B[4A[2K27711589a568: Downloading [==================================>                ]  10.49MB/15.4MB[4B[4A[2K27711589a568: Downloading [==================================>                ]  10.49MB/15.4MB[4B[4A[2K27711589a568: Downloading [==================================>                ]  10.49MB/15.4MB[4B[4A[2K27711589a568: Downloading [==================================>                ]  10.49MB/15.4MB[4B[4A[2K27711589a568: Downloading [=====================================>             ]  11.53MB/15.4MB[4B[4A[2K27711589a568: Downloading [=====================================>             ]  11.53MB/15.4MB[4B[4A[2K27711589a568: Downloading [=====================================>             ]  11.53MB/15.4MB[4B[4A[2K27711589a568: Downloading [=====================================>             ]  11.53MB/15.4MB[4B[4A[2K27711589a568: Downloading [=====================================>             ]  11.53MB/15.4MB[4B[4A[2K27711589a568: Downloading [========================================>          ]  12.58MB/15.4MB[4B[4A[2K27711589a568: Downloading [========================================>          ]  12.58MB/15.4MB[4B[4A[2K27711589a568: Downloading [========================================>          ]  12.58MB/15.4MB[4B[4A[2K27711589a568: Downloading [========================================>          ]  12.58MB/15.4MB[4B[4A[2K27711589a568: Downloading [========================================>          ]  12.58MB/15.4MB[4B[4A[2K27711589a568: Downloading [============================================>      ]  13.63MB/15.4MB[4B[4A[2K27711589a568: Downloading [============================================>      ]  13.63MB/15.4MB[4B[4A[2K27711589a568: Downloading [============================================>      ]  13.63MB/15.4MB[4B[4A[2K27711589a568: Downloading [============================================>      ]  13.63MB/15.4MB[4B[4A[2K27711589a568: Downloading [============================================>      ]  13.63MB/15.4MB[4B[4A[2K27711589a568: Downloading [============================================>      ]  13.63MB/15.4MB[4B[4A[2K27711589a568: Downloading [===============================================>   ]  14.68MB/15.4MB[4B[4A[2K27711589a568: Downloading [===============================================>   ]  14.68MB/15.4MB[4B[4A[2K27711589a568: Download complete [4B[4A[2K27711589a568: Extracting 1 s[4B[4A[2K27711589a568: Extracting 1 s[4B[4A[2K27711589a568: Extracting 1 s[4B[4A[2K27711589a568: Extracting 1 s[4B[4A[2K27711589a568: Extracting 1 s[4B[4A[2K27711589a568: Extracting 1 s[4B[6A[2K9806928fa0da: Extracting 1 s[6B[4A[2K27711589a568: Pull complete [4B[6A[2K9806928fa0da: Pull complete [6BDigest: sha256:c99b6eb43b3ac4d750db3d6e8b22268d5ea9a99deead7218ce3deda7f2ca029c
+Status: Downloaded newer image for python:3.9-alpine
+ ---> c99b6eb43b3a
+Step 2/11 : WORKDIR /app
+ ---> Running in ce8fccfee1a0
+ ---> Removed intermediate container ce8fccfee1a0
+ ---> 24844474c9f6
+Step 3/11 : COPY api/app.py .
+ ---> 69b03c578aaf
+Step 4/11 : COPY api/requirements.txt .
+ ---> 2ff90e4750f4
+Step 5/11 : RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+ ---> Running in 2a36676e201e
+Collecting requests>=2.25.0
+  Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.7/64.7 kB 814.9 kB/s eta 0:00:00
+Collecting flask>=1.1.0
+  Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 4.0 MB/s eta 0:00:00
+Collecting certifi>=2017.4.17
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 6.8 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 57.8 MB/s eta 0:00:00
+Collecting urllib3<3,>=1.21.1
+  Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.6/131.6 kB 7.5 MB/s eta 0:00:00
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-cp39-cp39-musllinux_1_2_x86_64.whl (266 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 266.5/266.5 kB 6.0 MB/s eta 0:00:00
+Collecting click>=8.1.3
+  Downloading click-8.1.8-py3-none-any.whl (98 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 76.9 MB/s eta 0:00:00
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp39-cp39-musllinux_1_2_x86_64.whl (20 kB)
+Collecting itsdangerous>=2.2.0
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Collecting blinker>=1.9.0
+  Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Collecting werkzeug>=3.1.0
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 4.6 MB/s eta 0:00:00
+Collecting importlib-metadata>=3.6.0
+  Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+Collecting jinja2>=3.1.2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 10.5 MB/s eta 0:00:00
+Collecting zipp>=3.20
+  Downloading zipp-3.23.1-py3-none-any.whl (10 kB)
+Installing collected packages: zipp, urllib3, markupsafe, itsdangerous, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, jinja2, importlib-metadata, flask
+Successfully installed blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.1.8 flask-3.1.3 idna-3.20 importlib-metadata-8.7.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 requests-2.32.5 urllib3-2.6.3 werkzeug-3.1.9 zipp-3.23.1
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[0m[91m
+[notice] A new release of pip is available: 23.0.1 -> 26.0.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container 2a36676e201e
+ ---> 4da0cdb5b332
+Step 6/11 : EXPOSE 5000
+ ---> Running in 169b00b026b7
+ ---> Removed intermediate container 169b00b026b7
+ ---> b1463dc9340a
+Step 7/11 : RUN adduser -D appuser && chown -R appuser:appuser /app
+ ---> Running in fbc30faa8c88
+ ---> Removed intermediate container fbc30faa8c88
+ ---> fb30a2ded473
+Step 8/11 : USER appuser
+ ---> Running in 00e231ab7a1d
+ ---> Removed intermediate container 00e231ab7a1d
+ ---> 5d0b7b70ed41
+Step 9/11 : HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3   CMD python -c "import requests; requests.get('http://localhost:5000/health')" || exit 1
+ ---> Running in 960d542cb0b6
+ ---> Removed intermediate container 960d542cb0b6
+ ---> 203d65600f42
+Step 10/11 : CMD ["python", "app.py"]
+ ---> Running in 9652ac265320
+ ---> Removed intermediate container 9652ac265320
+ ---> 1e2d7bbe1996
+Step 11/11 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in f92aadffdeeb
+ ---> Removed intermediate container f92aadffdeeb
+ ---> 093bd4e58f9c
+Successfully built 093bd4e58f9c
+Successfully tagged lab14-segmentado-api:latest
+ Image lab14-segmentado-api Built 
+ Image lab14-segmentado-api Built 
+ Network lab14-segmentado_front Creating 
+ Network lab14-segmentado_front Creating 
+ Volume lab14-segmentado_db_data Creating 
+ Volume lab14-segmentado_db_data Creating 
+ Network lab14-segmentado_back Creating 
+ Network lab14-segmentado_back Creating 
+ Network lab14-segmentado_back Error Error response from daemon: invalid pool request: Pool overlaps with other one on this address space
+ network:back failed to create network lab14-segmentado_back: Error response from daemon: invalid pool request: Pool overlaps with other one on this address space 
+ Volume lab14-segmentado_db_data Error Post "http://%2Fvar%2Frun%2Fdocker.sock/v1.56/volumes/create": context canceled
+ Network lab14-segmentado_front Error Post "http://%2Fvar%2Frun%2Fdocker.sock/v1.56/networks/create": context canceled
+failed to create network lab14-segmentado_back: Error response from daemon: invalid pool request: Pool overlaps with other one on this address space
+=== Corrección de solapamiento: redes vacías lab8_front/lab8_back retiradas ===
+ Network lab14-segmentado_front Creating 
+ Network lab14-segmentado_back Creating 
+ Network lab14-segmentado_back Creating 
+ Network lab14-segmentado_front Creating 
+ Network lab14-segmentado_front Created 
+ Network lab14-segmentado_front Created 
+ Container web Creating 
+ Container dnsmasq Creating 
+ Network lab14-segmentado_back Created 
+ Network lab14-segmentado_back Created 
+ Container db Creating 
+ Container api Creating 
+ Container dnsmasq Created 
+ Container web Created 
+ Container api Created 
+ Container db Created 
+ Container web Starting 
+ Container db Starting 
+ Container api Starting 
+ Container dnsmasq Starting 
+ Container web Started 
+ Container db Started 
+ Container api Started 
+ Container dnsmasq Started 
+api starting running
+db starting running
+dnsmasq  running
+web starting running
+api starting running
+db starting running
+dnsmasq  running
+web starting running
+api starting running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db starting running
+dnsmasq  running
+web starting running
+api healthy running
+db healthy running
+dnsmasq  running
+web healthy running
+NAME      IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+api       lab14-segmentado-api   "python app.py"          api       31 seconds ago   Up 30 seconds (healthy)   5000/tcp
+db        postgres:13-alpine     "docker-entrypoint.s…"   db        31 seconds ago   Up 30 seconds (healthy)   5432/tcp
+dnsmasq   4km3/dnsmasq:2.85-r2   "/usr/sbin/dnsmasq -k"   dnsmasq   31 seconds ago   Up 30 seconds             53/tcp, 53/udp
+web       nginx:alpine           "/docker-entrypoint.…"   web       31 seconds ago   Up 30 seconds (healthy)   127.0.0.1:8080->80/tcp
+=== Red plana: web alcanza db ===
+172.19.0.3        db  db
+web alcanza db (inseguro)
+web plana -> 200
+=== Estado red segmentada ===
+NAME      IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+api       lab14-segmentado-api   "python app.py"          api       55 seconds ago   Up 54 seconds (healthy)   5000/tcp
+db        postgres:13-alpine     "docker-entrypoint.s…"   db        55 seconds ago   Up 55 seconds (healthy)   5432/tcp
+dnsmasq   4km3/dnsmasq:2.85-r2   "/usr/sbin/dnsmasq -k"   dnsmasq   55 seconds ago   Up 54 seconds             53/tcp, 53/udp
+web       nginx:alpine           "/docker-entrypoint.…"   web       55 seconds ago   Up 55 seconds (healthy)   127.0.0.1:8080->80/tcp
+=== Siete pruebas ===
+1) web no resuelve db
+exit=2 (sin salida esperada)
+2) web no alcanza la IP de db
+exit=1
+3) api sí alcanza db
+API -> DB OK
+4) web.local
+Server:		172.28.10.53
+Address:	172.28.10.53:53
+
+Name:	web.local
+Address: 172.28.10.10
+
+Non-authoritative answer:
+
+5) api.local
+Server:		172.28.10.53
+Address:	172.28.10.53:53
+
+Name:	api.local
+Address: 172.28.10.20
+
+Non-authoritative answer:
+
+6) db.local
+Server:		172.28.10.53
+Address:	172.28.10.53:53
+
+Name:	db.local
+Address: 172.28.20.20
+
+Non-authoritative answer:
+
+7) web HTTP
+200
+=== Red interna y puertos de db ===
+Internal=true Subnet=172.28.20.0/24
+Puertos publicados={}
+=== Gateway nginx ===
+sin auth -> 401
+con auth -> 500
+app -> 500
+api via web -> 500
+portainer via gateway -> 500
+portainer_portainer 1/1 *:8000->8000/tcp, *:9001->9000/tcp, *:9443->9443/tcp
