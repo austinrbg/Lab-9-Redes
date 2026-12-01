@@ -36,6 +36,8 @@ mientras la IP actual del host es `192.168.40.26`. No hay otro Linux/VM
 proporcionado. No reinicialicé el Swarm existente porque mantiene otros servicios
 activos.
 
-## Acción pendiente de usuario en Portainer
+## Inicialización de Portainer completada
 
-Portainer está `1/1`. Después de reiniciarlo, la página muestra `Please create the initial administrator user` y exige una contraseña de al menos 12 caracteres. No se ingresó ni se guardó una contraseña; la pestaña quedó abierta para que el usuario cree su cuenta. La ruta `/portainer/` redirige a `/timeout.html` mientras no se complete ese paso.
+El usuario creó el administrador inicial en la página de Portainer. El asistente mostró que faltaba conectar un entorno; el entorno existente `primary` ya estaba configurado en la lista. Durante la prueba se añadió una entrada `Swarm local`, se comprobó que Portainer la creara y luego se retiró esa entrada duplicada. Quedó `primary` como entorno configurado. El volumen persistente del servicio se conservó; no se documentó ni compartió la contraseña.
+
+No se pudo guardar una captura auténtica de los paneles de Portainer en esta continuación porque la herramienta de navegador local quedó deshabilitada por la configuración de Work. Las imágenes `referencia-*.png` siguen etiquetadas como referencias de la guía.

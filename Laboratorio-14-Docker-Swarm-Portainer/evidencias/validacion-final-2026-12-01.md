@@ -10,7 +10,7 @@ docker node ls:
 cachy-pc  Ready  Active  Leader
 
 portainer_portainer: replicated 1/1
-Portainer en http://127.0.0.1:9001: formulario de creación del administrador inicial visible
+Portainer: administrador inicial creado por el usuario; asistente abierto
 ```
 
 El servicio fue recreado con `docker service update --force
@@ -23,6 +23,12 @@ El contenedor `lab14-qemu-worker` no es un nodo Swarm: usa `alpine:3.24` con
 `sleep infinity`, sin otro Docker Engine. No hay otra máquina/VM Linux disponible
 para unir. El Swarm actual mantiene otros servicios activos; no se reinicializó
 ni se cambió su dirección anunciada porque ello podría interrumpirlos.
+
+El usuario creó el administrador inicial de Portainer. Se verificó el entorno
+`primary` existente en el asistente; se retiró la entrada `Swarm local` creada
+durante la prueba para no dejar duplicados. En la lista de entornos ambos aparecían
+`Up` antes de retirar la entrada duplicada; al finalizar quedó el entorno original
+`primary`.
 
 ## Red plana y aplicación
 
@@ -50,14 +56,16 @@ ni se cambió su dirección anunciada porque ello podría interrumpirlos.
 La prueba sin credenciales desde el contenedor nginx respondió `401 Unauthorized`.
 Los logs de acceso de nginx registran las peticiones autenticadas del usuario
 `lab14` a `/` con `200`, y a `/api/health` con `200`. No se registró el valor de
-la clave. La ruta protegida `/portainer/` devolvió `307` al pasar por el gateway;
-Portainer directo en el puerto 9001 sí mostró el formulario de inicio de sesión.
+la clave. Antes de crear el administrador inicial, la ruta protegida
+`/portainer/` devolvió `307` a `/timeout.html`. No se volvió a probar después de
+crear la cuenta. El gateway para la app y la API quedó comprobado con 200.
 
 ## Evidencias visuales
 
 Las capturas bajo `evidencias/portainer/referencia-*.png` son referencias de la
-guía fuente, no capturas del host actual. Falta una captura auténtica de las
-vistas actuales de servicios, redes y nodos; la vista de nodos mostraría por ahora
-solo `cachy-pc`.
+guía fuente, no capturas del host actual. Faltan capturas auténticas de las vistas actuales de servicios, redes y nodos; la
+vista de nodos mostraría por ahora solo `cachy-pc`.
 
-Si la instalación queda inactiva, el backend vuelve a `307 Location: /timeout.html`. La pestaña abierta está en `#!/init/admin`; falta que el usuario cree el administrador inicial. No se guardará la contraseña en la entrega.
+El usuario completó la creación del administrador inicial. No se guardará la contraseña en la entrega.
+
+No se guardaron capturas actuales del panel porque durante esta continuación la herramienta de navegador local quedó deshabilitada por la configuración de Work.
