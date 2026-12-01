@@ -35,3 +35,7 @@ Sigue faltando un segundo nodo. `docker node ls` solo muestra `cachy-pc`, y
 mientras la IP actual del host es `192.168.40.26`. No hay otro Linux/VM
 proporcionado. No reinicialicé el Swarm existente porque mantiene otros servicios
 activos.
+
+## Acción pendiente de usuario en Portainer
+
+Portainer está `1/1`. Después de reiniciarlo, la página muestra `Please create the initial administrator user` y exige una contraseña de al menos 12 caracteres. No se ingresó ni se guardó una contraseña; la pestaña quedó abierta para que el usuario cree su cuenta. La ruta `/portainer/` redirige a `/timeout.html` mientras no se complete ese paso.

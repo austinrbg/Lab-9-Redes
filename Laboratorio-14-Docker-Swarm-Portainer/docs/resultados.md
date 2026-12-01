@@ -13,7 +13,7 @@ El estado y las pruebas repetidas están en
 | Red plana | Correcta como demostración: `web` resolvió y alcanzó `db:5432`; HTTP 200. |
 | Red segmentada y siete comprobaciones | Correctas según la transcripción: aislamiento `web`→`db`, conexión `api`→`db`, tres respuestas DNS y HTTP 200. |
 | Subredes | El primer despliegue falló por solapamiento con redes Lab8 vacías. Se retiraron esas redes y el siguiente despliegue creó `front` y `back`. |
-| Portainer | Se registró `1/1` y la interfaz mostró timeout de seguridad al revisar. Después se forzó la recreación del servicio; Swarm volvió a `1/1` y la interfaz mostró el formulario de inicio de sesión. Se conservó el volumen. |
+| Portainer | Se registró `1/1` y la interfaz mostró timeout de seguridad al revisar. Después se forzó la recreación del servicio; Swarm volvió a `1/1` y la interfaz mostró la creación del administrador inicial. Se conservó el volumen. |
 | Nodos Swarm | `cachy-pc` está `Ready` y `Leader`; no hay un segundo nodo. Su dirección anunciada `192.168.1.10` no coincide con la IP actual observada `192.168.40.26`. |
 | Gateway | La prueba sin credenciales respondió 401; nginx registró solicitudes autenticadas a la app y a `/api/health` con 200. La ruta `/portainer/` redirigió con 307. |
 
@@ -56,7 +56,7 @@ api via web -> 500
 portainer via gateway -> 500
 ```
 
-La pantalla mostró inicialmente un timeout de seguridad. Tras forzar la recreación del servicio, Swarm reportó `1/1` y Portainer volvió al formulario de login; luego el acceso inactivo volvió a `/timeout.html`. El acceso directo requiere que el usuario complete el inicio de sesión después de reiniciar.
+La pantalla mostró inicialmente un timeout de seguridad. Tras forzar la recreación del servicio, Swarm reportó `1/1` y Portainer mostró el formulario para crear el administrador inicial, con contraseña de al menos 12 caracteres. El usuario debe crear esa cuenta; no se registra la contraseña. La ruta `/portainer/` seguirá mostrando 307 a `/timeout.html` si se deja expirar la instalación.
 
 Las imágenes en [`evidencias/portainer/`](../evidencias/portainer/) son referencias copiadas de la guía fuente, no capturas de este host. Faltan capturas actuales de servicios, redes y nodos; El servicio está `1/1`, pero la sesión web requiere iniciar sesión; el acceso inactivo puede volver a `/timeout.html`.
 

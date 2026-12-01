@@ -10,7 +10,7 @@ docker node ls:
 cachy-pc  Ready  Active  Leader
 
 portainer_portainer: replicated 1/1
-Portainer en http://127.0.0.1:9001: formulario de inicio de sesión visible
+Portainer en http://127.0.0.1:9001: formulario de creación del administrador inicial visible
 ```
 
 El servicio fue recreado con `docker service update --force
@@ -60,4 +60,4 @@ guía fuente, no capturas del host actual. Falta una captura auténtica de las
 vistas actuales de servicios, redes y nodos; la vista de nodos mostraría por ahora
 solo `cachy-pc`.
 
-Después de dejar la interfaz inactiva, el backend volvió a responder con `307 Location: /timeout.html`. Para mantener la sesión disponible hay que iniciar sesión tras el reinicio; no se debe guardar la contraseña en esta entrega.
+Si la instalación queda inactiva, el backend vuelve a `307 Location: /timeout.html`. La pestaña abierta está en `#!/init/admin`; falta que el usuario cree el administrador inicial. No se guardará la contraseña en la entrega.
