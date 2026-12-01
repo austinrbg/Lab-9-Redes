@@ -13,3 +13,11 @@ salidas ni declara como exitosas pruebas que no se repitieron.
 Las capturas `referencia-*.png` de `evidencias/portainer/` proceden de las
 capturas de la guía del repositorio fuente. Se incluyen como referencias
 visuales identificadas, no como evidencia de estado del host `cachy-pc`.
+
+## Reinicio de Portainer
+
+Tras ejecutar `docker service update --force portainer_portainer` en el manager,
+Swarm informó que el servicio convergió. La verificación mostró `1/1` y la tarea
+actual en estado `Running`. Al abrir `http://127.0.0.1:9001`, Portainer volvió a
+mostrar el formulario de inicio de sesión en vez del mensaje de timeout. El
+volumen `portainer_portainer_data` se conservó.

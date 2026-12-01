@@ -13,7 +13,7 @@ El estado observado al continuar esta entrega está en
 | Red plana | Correcta como demostración: `web` resolvió y alcanzó `db:5432`; HTTP 200. |
 | Red segmentada y siete comprobaciones | Correctas según la transcripción: aislamiento `web`→`db`, conexión `api`→`db`, tres respuestas DNS y HTTP 200. |
 | Subredes | El primer despliegue falló por solapamiento con redes Lab8 vacías. Se retiraron esas redes y el siguiente despliegue creó `front` y `back`. |
-| Portainer | Se registró `1/1` en la transcripción. Al revisar después, la interfaz mostraba timeout de seguridad y error al recuperar el estado. No se pudo volver a verificar el servicio desde Docker en esta sesión. |
+| Portainer | Se registró `1/1` y la interfaz mostró timeout de seguridad al revisar. Después se forzó la recreación del servicio; Swarm volvió a `1/1` y la interfaz mostró el formulario de inicio de sesión. Se conservó el volumen. |
 | Nodos Swarm | Solo `cachy-pc` está confirmado en el estado conocido; su dirección anunciada guardada (`192.168.1.10`) está obsoleta frente a la IP observada `192.168.40.26`. No hay evidencia de un worker Ready. |
 | Gateway | La última transcripción disponible registra 401 sin autenticación, pero 500 con credenciales y en los proxys. El `nginx.conf` fue ajustado después; no hay una ejecución posterior que confirme la corrección. |
 
@@ -23,7 +23,7 @@ El estado observado al continuar esta entrega está en
 - Dirección observada del host: `192.168.40.26`.
 - Dirección anunciada guardada en Swarm: `192.168.1.10` (obsoleta).
 - Nodo worker: no confirmado; no se afirma que el clúster tenga dos nodos.
-- Portainer: la transcripción anterior muestra `portainer_portainer 1/1` y los puertos publicados `8000`, `9001` y `9443`. La interfaz revisada posteriormente muestra timeout; hace falta reactivar el servicio y volver a verificar.
+- Portainer: la transcripción anterior muestra `portainer_portainer 1/1` y los puertos publicados `8000`, `9001` y `9443`. La interfaz llegó a mostrar timeout; se ejecutó `docker service update --force portainer_portainer`, Swarm convergió a `1/1` y el formulario de inicio volvió a aparecer.
 - Se conservó el volumen `portainer_portainer_data`.
 
 ## Red plana
@@ -56,7 +56,7 @@ api via web -> 500
 portainer via gateway -> 500
 ```
 
-La pantalla revisada en Portainer mostró que la instancia había excedido el tiempo de espera por seguridad y que no podía recuperar el estado del servidor. Por eso, los códigos 200 requeridos para las rutas protegidas están pendientes de una nueva ejecución.
+La pantalla mostró inicialmente un timeout de seguridad. Tras forzar la recreación del servicio, Swarm reportó `1/1` y Portainer volvió al formulario de inicio de sesión. Los códigos 200 requeridos para las rutas protegidas del gateway siguen pendientes de una nueva ejecución.
 
 Las imágenes en [`evidencias/portainer/`](../evidencias/portainer/) son referencias copiadas de la guía fuente, no capturas de este host. Deben sustituirse por capturas actuales de servicios, redes y nodos una vez que Portainer vuelva a estar disponible.
 
@@ -64,7 +64,7 @@ Las imágenes en [`evidencias/portainer/`](../evidencias/portainer/) son referen
 
 1. **Subredes solapadas:** la creación inicial de `lab14-segmentado_back` falló porque el rango ya estaba ocupado por redes Lab8 vacías. Se retiraron esas redes y el despliegue posterior creó las dos redes segmentadas.
 2. **Gateway:** se registró 401 sin credenciales, pero 500 para autenticación válida y los proxys. Se modificó la configuración del gateway después de ese resultado; la sesión no pudo acceder a Docker para repetir las pruebas, así que la corrección queda sin validar.
-3. **Swarm/Portainer:** en esta sesión los comandos Docker devolvieron `permission denied` al acceder a `/var/run/docker.sock`. La interfaz Portainer mostró timeout. No se cambió ni se eliminó su volumen.
+3. **Swarm/Portainer:** los primeros comandos Docker de esta sesión devolvieron `permission denied` al acceder a `/var/run/docker.sock`. Con acceso elevado se forzó la recreación del servicio; Swarm volvió a `1/1` y Portainer mostró el formulario de inicio de sesión. No se cambió ni se eliminó su volumen.
 
 ## Higiene de la entrega
 
