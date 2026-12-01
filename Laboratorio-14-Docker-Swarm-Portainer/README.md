@@ -4,7 +4,7 @@ Entrega del laboratorio basada en la [guía del clúster](https://github.com/isa
 
 ## Estado
 
-La red plana y las siete comprobaciones de segmentación tienen resultados registrados. La entrega también documenta los fallos encontrados. Siguen pendientes la incorporación y evidencia de un worker Ready, la recuperación/verificación actual de Portainer, las respuestas 200 del gateway autenticado y las capturas actuales de Portainer. Consulta [`docs/resultados.md`](docs/resultados.md) y [`evidencias/estado-sesion-2026-12-01.md`](evidencias/estado-sesion-2026-12-01.md).
+La red plana y las siete comprobaciones de segmentación se repitieron con éxito; Portainer está en `1/1`; se debe iniciar sesión después del reinicio. El gateway devuelve 401 sin credenciales y 200 autenticado para la app. Sigue pendiente un segundo nodo Linux: no hay otra VM/equipo disponible y el manager anuncia la IP obsoleta `192.168.1.10`. También faltan capturas actuales de las vistas de Portainer; las imágenes incluidas son referencias de la guía. Consulta [`docs/resultados.md`](docs/resultados.md) y [`evidencias/validacion-final-2026-12-01.md`](evidencias/validacion-final-2026-12-01.md).
 
 ## Archivos
 

@@ -21,3 +21,17 @@ Swarm informó que el servicio convergió. La verificación mostró `1/1` y la t
 actual en estado `Running`. Al abrir `http://127.0.0.1:9001`, Portainer volvió a
 mostrar el formulario de inicio de sesión en vez del mensaje de timeout. El
 volumen `portainer_portainer_data` se conservó.
+
+## Validación repetida
+
+La validación posterior confirmó las siete pruebas de segmentación, la red plana
+(web→db), el recorrido web→api y la conexión api→db. nginx registró 401 sin
+credenciales y 200 para solicitudes autenticadas a la app y `/api/health`; la
+ruta `/portainer/` respondió 307. El detalle está en
+[`validacion-final-2026-12-01.md`](validacion-final-2026-12-01.md).
+
+Sigue faltando un segundo nodo. `docker node ls` solo muestra `cachy-pc`, y
+`docker node inspect self` confirma `192.168.1.10` como dirección anunciada,
+mientras la IP actual del host es `192.168.40.26`. No hay otro Linux/VM
+proporcionado. No reinicialicé el Swarm existente porque mantiene otros servicios
+activos.

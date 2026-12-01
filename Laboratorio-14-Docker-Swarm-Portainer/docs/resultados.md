@@ -3,8 +3,8 @@
 Ejecución documentada el 1 de diciembre de 2026. La transcripción íntegra de
 los comandos ejecutados en el host está en
 [`evidencias/ejecucion-terminal.txt`](../evidencias/ejecucion-terminal.txt).
-El estado observado al continuar esta entrega está en
-[`evidencias/estado-sesion-2026-12-01.md`](../evidencias/estado-sesion-2026-12-01.md).
+El estado y las pruebas repetidas están en
+[`evidencias/validacion-final-2026-12-01.md`](../evidencias/validacion-final-2026-12-01.md).
 
 ## Resumen de estado
 
@@ -14,15 +14,15 @@ El estado observado al continuar esta entrega está en
 | Red segmentada y siete comprobaciones | Correctas según la transcripción: aislamiento `web`→`db`, conexión `api`→`db`, tres respuestas DNS y HTTP 200. |
 | Subredes | El primer despliegue falló por solapamiento con redes Lab8 vacías. Se retiraron esas redes y el siguiente despliegue creó `front` y `back`. |
 | Portainer | Se registró `1/1` y la interfaz mostró timeout de seguridad al revisar. Después se forzó la recreación del servicio; Swarm volvió a `1/1` y la interfaz mostró el formulario de inicio de sesión. Se conservó el volumen. |
-| Nodos Swarm | Solo `cachy-pc` está confirmado en el estado conocido; su dirección anunciada guardada (`192.168.1.10`) está obsoleta frente a la IP observada `192.168.40.26`. No hay evidencia de un worker Ready. |
-| Gateway | La última transcripción disponible registra 401 sin autenticación, pero 500 con credenciales y en los proxys. El `nginx.conf` fue ajustado después; no hay una ejecución posterior que confirme la corrección. |
+| Nodos Swarm | `cachy-pc` está `Ready` y `Leader`; no hay un segundo nodo. Su dirección anunciada `192.168.1.10` no coincide con la IP actual observada `192.168.40.26`. |
+| Gateway | La prueba sin credenciales respondió 401; nginx registró solicitudes autenticadas a la app y a `/api/health` con 200. La ruta `/portainer/` redirigió con 307. |
 
 ## Hosts y Swarm
 
 - Host Linux conocido: `cachy-pc` (CachyOS).
 - Dirección observada del host: `192.168.40.26`.
 - Dirección anunciada guardada en Swarm: `192.168.1.10` (obsoleta).
-- Nodo worker: no confirmado; no se afirma que el clúster tenga dos nodos.
+- Nodo worker: no disponible. El contenedor `lab14-qemu-worker` es Alpine con `sleep infinity`, no un Docker Engine unido al Swarm. No se afirma que el clúster tenga dos nodos.
 - Portainer: la transcripción anterior muestra `portainer_portainer 1/1` y los puertos publicados `8000`, `9001` y `9443`. La interfaz llegó a mostrar timeout; se ejecutó `docker service update --force portainer_portainer`, Swarm convergió a `1/1` y el formulario de inicio volvió a aparecer.
 - Se conservó el volumen `portainer_portainer_data`.
 
@@ -56,16 +56,18 @@ api via web -> 500
 portainer via gateway -> 500
 ```
 
-La pantalla mostró inicialmente un timeout de seguridad. Tras forzar la recreación del servicio, Swarm reportó `1/1` y Portainer volvió al formulario de inicio de sesión. Los códigos 200 requeridos para las rutas protegidas del gateway siguen pendientes de una nueva ejecución.
+La pantalla mostró inicialmente un timeout de seguridad. Tras forzar la recreación del servicio, Swarm reportó `1/1` y Portainer volvió al formulario de login; luego el acceso inactivo volvió a `/timeout.html`. El acceso directo requiere que el usuario complete el inicio de sesión después de reiniciar.
 
-Las imágenes en [`evidencias/portainer/`](../evidencias/portainer/) son referencias copiadas de la guía fuente, no capturas de este host. Deben sustituirse por capturas actuales de servicios, redes y nodos una vez que Portainer vuelva a estar disponible.
+Las imágenes en [`evidencias/portainer/`](../evidencias/portainer/) son referencias copiadas de la guía fuente, no capturas de este host. Faltan capturas actuales de servicios, redes y nodos; El servicio está `1/1`, pero la sesión web requiere iniciar sesión; el acceso inactivo puede volver a `/timeout.html`.
 
 ## Fallos y correcciones registradas
 
 1. **Subredes solapadas:** la creación inicial de `lab14-segmentado_back` falló porque el rango ya estaba ocupado por redes Lab8 vacías. Se retiraron esas redes y el despliegue posterior creó las dos redes segmentadas.
-2. **Gateway:** se registró 401 sin credenciales, pero 500 para autenticación válida y los proxys. Se modificó la configuración del gateway después de ese resultado; la sesión no pudo acceder a Docker para repetir las pruebas, así que la corrección queda sin validar.
+2. **Gateway:** la primera prueba registró 500 con credenciales; se modificó la configuración. La validación final confirmó 401 sin credenciales y respuestas 200 autenticadas para la app y su API de salud. `/portainer/` responde 307.
 3. **Swarm/Portainer:** los primeros comandos Docker de esta sesión devolvieron `permission denied` al acceder a `/var/run/docker.sock`. Con acceso elevado se forzó la recreación del servicio; Swarm volvió a `1/1` y Portainer mostró el formulario de inicio de sesión. No se cambió ni se eliminó su volumen.
 
 ## Higiene de la entrega
 
 El `.env` y `infra/gateway/.htpasswd` existen solo como archivos locales ignorados por Git. El `.env` contiene la clave de PostgreSQL y no debe añadirse, imprimirse ni copiarse a evidencias. La transcripción usa una variable para la clave del gateway, sin revelar su valor.
+
+La repetición de las siete pruebas y el detalle de los límites pendientes están en [`evidencias/validacion-final-2026-12-01.md`](../evidencias/validacion-final-2026-12-01.md).
