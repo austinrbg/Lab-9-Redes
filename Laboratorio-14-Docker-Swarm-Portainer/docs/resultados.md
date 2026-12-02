@@ -13,7 +13,7 @@ Validación final realizada el 1 de diciembre de 2026 (hora local del host). La 
 | Red segmentada | `web`, `api` y `db` saludables; `back` interna; PostgreSQL sin puertos publicados. |
 | Siete comprobaciones | Las siete salidas coinciden con la guía; ver la tabla y los comandos en la evidencia final. |
 | Gateway | Sin credenciales: `401`. Con Basic Auth: nginx registró `200` para la app, la app local y `/portainer/`. |
-| Capturas de Portainer | Pendientes. Las imágenes incluidas están identificadas como referencias de la guía, no como evidencia de esta ejecución. |
+| Capturas de Portainer | [Services](../evidencias/portainer/services.jpg), [Networks](../evidencias/portainer/networks.jpg) y [Nodes](../evidencias/portainer/nodes.jpg) del entorno `primary`. |
 
 ## Nodos y conectividad
 
@@ -48,7 +48,15 @@ La primera validación del gateway tuvo fallos: sin credenciales devolvía `401`
 
 En la última verificación, la ruta sin credenciales volvió a registrar `401`; con Basic Auth, los logs de nginx registraron `200` en `127.0.0.1:9000/`, `127.0.0.1:8088/` y `127.0.0.1:9090/portainer/`. La credencial del gateway queda solo en el archivo local ignorado por Git. El volumen `portainer_portainer_data` no se eliminó ni recreó. La cuenta de administrador de Portainer fue creada por el usuario; ninguna contraseña se guardó en el repositorio.
 
-La automatización de navegador local está deshabilitada en la configuración de Work, así que no fue posible guardar capturas actuales de las vistas Services, Networks y Nodes. Los PNG de `evidencias/portainer/` son referencias de la guía. Para cerrar este punto, faltan capturas auténticas de Portainer en esta ejecución.
+### Capturas de Portainer
+
+Las capturas se tomaron el 1 de diciembre de 2026 desde la sesión de Portainer del entorno `primary` en el puerto local `9001`.
+
+| Vista | Qué se observa |
+|---|---|
+| [Services](../evidencias/portainer/services.jpg) | `portainer_portainer` con `1/1` réplicas y `portainer_agent` con `2/2` tareas en modo global. |
+| [Networks](../evidencias/portainer/networks.jpg) | El filtro `lab14` muestra las redes bridge `lab14-plano_plana`, `lab14-segmentado_back` y `lab14-segmentado_front`. |
+| [Nodes](../evidencias/portainer/nodes.jpg) | En **Swarm → Details**, `cachy-pc` figura como manager y `lab14-worker` como worker. Ambos aparecen `ready` y `active`. El estado `Leader` del manager consta en la validación de terminal. |
 
 ## Fallos observados y correcciones
 
@@ -57,6 +65,6 @@ La automatización de navegador local está deshabilitada en la configuración d
 3. **Worker:** el primer intento no pudo alcanzar la dirección obsoleta del manager y expiró. La VM se unió por el endpoint NAT de QEMU y una regla temporal local a la VM; el resultado final muestra dos nodos `Ready` y el agente `2/2`.
 4. **Cliente de verificación HTTP:** BusyBox `wget` no admite `--password`; se descartó esa prueba y se repitió con una cabecera Basic generada en memoria. La credencial local se rotó y nginx confirmó las respuestas finales. Ninguna clave se incorporó a las evidencias.
 
-## Higiene y artefactos pendientes
+## Archivos locales excluidos
 
-`.env`, `infra/gateway/.htpasswd`, la clave de gateway y la llave privada de la VM no forman parte de la entrega. El volumen de Portainer se conservó. Las capturas actuales de Portainer siguen pendientes; las imágenes de referencia no deben presentarse como capturas de esta ejecución.
+`.env`, `infra/gateway/.htpasswd`, la clave del gateway, la llave privada y las imágenes de la VM permanecen fuera de Git.
