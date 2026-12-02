@@ -13,7 +13,7 @@ Validación final realizada el 1 de diciembre de 2026 (hora local del host). La 
 | Red segmentada | `web`, `api` y `db` saludables; `back` interna; PostgreSQL sin puertos publicados. |
 | Siete comprobaciones | Las siete salidas coinciden con la guía; ver la tabla y los comandos en la evidencia final. |
 | Gateway | Sin credenciales: `401`. Con Basic Auth: nginx registró `200` para la app, la app local y `/portainer/`. |
-| Capturas de Portainer | [Services](../evidencias/portainer/services.jpg), [Networks](../evidencias/portainer/networks.jpg) y [Nodes](../evidencias/portainer/nodes.jpg) del entorno `primary`. |
+| Capturas de Portainer | [Stack `portainer`](../evidencias/portainer/stack.jpg), [Services](../evidencias/portainer/services.jpg), [Networks](../evidencias/portainer/networks.jpg) y [Nodes](../evidencias/portainer/nodes.jpg) del entorno `primary`. |
 
 ## Nodos y conectividad
 
@@ -54,6 +54,7 @@ Las capturas se tomaron el 1 de diciembre de 2026 desde la sesión de Portainer 
 
 | Vista | Qué se observa |
 |---|---|
+| [Stacks → portainer](../evidencias/portainer/stack.jpg) | El detalle del stack lista `portainer_portainer` con `1/1` réplicas y `portainer_agent` con `2/2` tareas. Portainer indica que el stack se creó fuera de su interfaz. |
 | [Services](../evidencias/portainer/services.jpg) | `portainer_portainer` con `1/1` réplicas y `portainer_agent` con `2/2` tareas en modo global. |
 | [Networks](../evidencias/portainer/networks.jpg) | El filtro `lab14` muestra las redes bridge `lab14-plano_plana`, `lab14-segmentado_back` y `lab14-segmentado_front`. |
 | [Nodes](../evidencias/portainer/nodes.jpg) | En **Swarm → Details**, `cachy-pc` figura como manager y `lab14-worker` como worker. Ambos aparecen `ready` y `active`. El estado `Leader` del manager consta en la validación de terminal. |
