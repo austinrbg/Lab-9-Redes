@@ -16,9 +16,9 @@ exclusivamente en `Lab-9-Redes/Laboratorio-14-Docker-Swarm-Portainer/`.
   comprobaciones de la guía; `back` es interna y PostgreSQL no publica puertos.
 - Nginx registró `401` sin autenticación y `200` autenticado para la app, la app
   local y Portainer. La clave local del gateway se rotó y quedó fuera de Git.
-- No hay capturas actuales de Portainer: la automatización del navegador local
-  está deshabilitada por la configuración de Work. Las imágenes presentes son
-  referencias de la guía y están identificadas como tales.
+- En la continuación se guardaron las capturas del entorno `primary`.
+  Consulta [Services](portainer/services.jpg), [Networks](portainer/networks.jpg)
+  y [Nodes](portainer/nodes.jpg).
 
 Los resultados detallados y límites de esta ejecución están en
 [`validacion-final-2026-12-01.md`](validacion-final-2026-12-01.md) y

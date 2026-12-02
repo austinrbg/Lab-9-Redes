@@ -69,7 +69,6 @@ durante la revisión.
 
 ## Capturas
 
-No se guardaron capturas actuales de Portainer porque la automatización del
-navegador local está deshabilitada por la configuración de Work. Los archivos
-`referencia-*.png` son imágenes de la guía fuente, no capturas de esta sesión.
-Quedan pendientes imágenes auténticas de Services, Networks y Nodes.
+Capturas del entorno `primary` de Portainer tomadas el 1 de diciembre de 2026:
+[Services](portainer/services.jpg), [Networks](portainer/networks.jpg) y
+[Nodes](portainer/nodes.jpg). Los archivos `referencia-*.png` proceden de la guía.
