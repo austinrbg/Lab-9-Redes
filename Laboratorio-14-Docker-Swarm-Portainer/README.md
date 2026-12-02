@@ -4,7 +4,9 @@ Entrega del laboratorio basada en la [guía del clúster](https://github.com/isa
 
 ## Estado
 
-La red plana y las siete comprobaciones de segmentación se repitieron con éxito; Portainer está en `1/1` y ya se creó el usuario administrador inicial. El entorno existente `primary` quedó disponible en Portainer. El gateway devuelve 401 sin credenciales y 200 autenticado para la app. Sigue pendiente un segundo nodo Linux: no hay otra VM/equipo disponible y el manager anuncia la IP obsoleta `192.168.1.10`. Faltan capturas actuales de las vistas de Portainer; las imágenes incluidas son referencias de la guía. El requisito de dos nodos no se puede completar sin un segundo equipo o VM Linux. Consulta [`docs/resultados.md`](docs/resultados.md) y [`evidencias/validacion-final-2026-12-01.md`](evidencias/validacion-final-2026-12-01.md).
+Validación final: el Swarm muestra `cachy-pc` como `Leader` y la VM Debian `lab14-worker` como `Ready`; Portainer está en `1/1` y su agente global en `2/2`. La cuenta administradora inicial quedó creada y el entorno `primary` disponible. Las siete pruebas de la guía pasan, incluida la red plana, el aislamiento, DNS `.local` y HTTP. El gateway responde `401` sin credenciales y nginx registra `200` autenticado para la aplicación y Portainer.
+
+La VM worker se ejecuta en QEMU durante esta sesión. Debido a que el manager conserva `192.168.1.10`, dirección que ya no tiene el host, la VM usa una ruta NAT y una regla temporal dentro de la VM para alcanzar el endpoint Swarm. La evidencia documenta esta limitación y el valor `127.0.0.1` observado en el campo de dirección de estado del worker, mientras su Docker Engine anuncia `10.30.14.2`. Las capturas actuales de Portainer siguen pendientes: las dos imágenes incluidas son referencias visuales de la guía, no capturas de esta ejecución. Consulta [`docs/resultados.md`](docs/resultados.md) y [`evidencias/validacion-final-2026-12-01.md`](evidencias/validacion-final-2026-12-01.md).
 
 ## Archivos
 
@@ -13,6 +15,6 @@ La red plana y las siete comprobaciones de segmentación se repitieron con éxit
 - `docker-compose-portainer.yml`: servicio de Portainer para Swarm.
 - `infra/gateway/`: configuración nginx con Basic Auth.
 - `docs/resultados.md`: resultados observados, fallos y pendientes.
-- `evidencias/`: transcripción de terminal, validación final y referencias visuales de Portainer.
+- `evidencias/`: transcripción de terminal, validación final y referencias visuales de Portainer. Las capturas reales de Portainer aún deben añadirse.
 
 Los archivos `.env`, `.htpasswd`, `gateway.pass`, llaves privadas e imágenes de VM se excluyen mediante `.gitignore`. No añadas secretos a la transcripción ni al informe.

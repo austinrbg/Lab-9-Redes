@@ -1,75 +1,62 @@
 # Resultados — Laboratorio 14
 
-Ejecución documentada el 1 de diciembre de 2026. La transcripción íntegra de
-los comandos ejecutados en el host está en
-[`evidencias/ejecucion-terminal.txt`](../evidencias/ejecucion-terminal.txt).
-El estado y las pruebas repetidas están en
-[`evidencias/validacion-final-2026-12-01.md`](../evidencias/validacion-final-2026-12-01.md).
+Validación final realizada el 1 de diciembre de 2026 (hora local del host). La guía seguida es [`docs/guia-cluster.md`](https://github.com/isaca0315/docker-cluster-redes/blob/main/docs/guia-cluster.md). Los resultados repetidos se registran en [`evidencias/validacion-final-2026-12-01.md`](../evidencias/validacion-final-2026-12-01.md). La transcripción histórica está en [`evidencias/ejecucion-terminal.txt`](../evidencias/ejecucion-terminal.txt).
 
-## Resumen de estado
+## Estado final observado
 
-| Área | Resultado documentado |
+| Requisito | Resultado |
 |---|---|
-| Red plana | Correcta como demostración: `web` resolvió y alcanzó `db:5432`; HTTP 200. |
-| Red segmentada y siete comprobaciones | Correctas según la transcripción: aislamiento `web`→`db`, conexión `api`→`db`, tres respuestas DNS y HTTP 200. |
-| Subredes | El primer despliegue falló por solapamiento con redes Lab8 vacías. Se retiraron esas redes y el siguiente despliegue creó `front` y `back`. |
-| Portainer | `portainer_portainer` está en `1/1`, se creó el administrador inicial y el entorno existente `primary` aparece disponible. Se conservó el volumen. |
-| Nodos Swarm | `cachy-pc` está `Ready` y `Leader`; no hay un segundo nodo. Su dirección anunciada `192.168.1.10` no coincide con la IP actual observada `192.168.40.26`. |
-| Gateway | La prueba sin credenciales respondió 401; nginx registró solicitudes autenticadas a la app y a `/api/health` con 200. La ruta `/portainer/` redirigió con 307. |
+| Swarm | `cachy-pc` `Ready`, `Active`, `Leader`; `lab14-worker` `Ready`, `Active`, worker. |
+| Portainer | `portainer_portainer` `1/1`; volumen `portainer_portainer_data` conservado. El usuario creó el administrador inicial y el entorno `primary` quedó disponible. |
+| Agente Portainer | Servicio global `portainer_agent` `2/2`, una tarea por nodo. |
+| Red plana | `web-planos` conectó directamente a `db:5432`; su endpoint HTTP devolvió `200`. |
+| Red segmentada | `web`, `api` y `db` saludables; `back` interna; PostgreSQL sin puertos publicados. |
+| Siete comprobaciones | Las siete salidas coinciden con la guía; ver la tabla y los comandos en la evidencia final. |
+| Gateway | Sin credenciales: `401`. Con Basic Auth: nginx registró `200` para la app, la app local y `/portainer/`. |
+| Capturas de Portainer | Pendientes. Las imágenes incluidas están identificadas como referencias de la guía, no como evidencia de esta ejecución. |
 
-## Hosts y Swarm
+## Nodos y conectividad
 
-- Host Linux conocido: `cachy-pc` (CachyOS).
-- Dirección observada del host: `192.168.40.26`.
-- Dirección anunciada guardada en Swarm: `192.168.1.10` (obsoleta).
-- Nodo worker: no disponible. El contenedor `lab14-qemu-worker` es Alpine con `sleep infinity`, no un Docker Engine unido al Swarm. No se afirma que el clúster tenga dos nodos.
-- Portainer: la transcripción anterior muestra `portainer_portainer 1/1` y los puertos publicados `8000`, `9001` y `9443`. La interfaz llegó a mostrar timeout; se ejecutó `docker service update --force portainer_portainer`, Swarm convergió a `1/1`, se creó el administrador inicial y quedó disponible el entorno existente `primary`.
-- Se conservó el volumen `portainer_portainer_data`.
+| Nodo | Sistema | Rol/estado observado | Dirección del Engine |
+|---|---|---|---|
+| `cachy-pc` | CachyOS | Manager, `Leader`, `Ready` | Dirección Swarm guardada: `192.168.1.10`; IP actual del host: `192.168.40.26`. |
+| `lab14-worker` | Debian 13 en VM QEMU | Worker, `Ready` | Engine local anuncia `10.30.14.2`; `docker node inspect` del manager informó `127.0.0.1` en `.Status.Addr`. |
 
-## Red plana
+El worker es una VM Linux independiente, no un contenedor que comparte el kernel del host. Para esta sesión usa la red de laboratorio `10.30.14.0/24`. El manager conserva como dirección anunciada la IP obsoleta `192.168.1.10`, y el entorno no permite añadir esa IP como alias del bridge del host. El worker se unió por la dirección NAT de QEMU `10.0.2.2:2377`; una regla nftables temporal dentro de la VM redirige el destino antiguo del manager hacia esa dirección NAT. Con esa ruta, ambos nodos quedaron `Ready` y el agente global convergió a `2/2`.
 
-La transcripción registra que `web-planos` resolvió `db` en `172.19.0.3`, conectó a PostgreSQL en el puerto 5432 y respondió HTTP 200. Este resultado muestra la exposición directa que corrige la segmentación.
+Esta disposición demuestra el clúster de dos nodos durante la ejecución, pero la regla NAT vive dentro de la VM temporal y no está configurada para persistir tras reiniciar el guest. No se reinicializó ni se cambió la dirección anunciada del Swarm existente. El overlay entre nodos requiere revisar la dirección de estado observada para el worker antes de usar este montaje fuera de la demostración.
 
-## Red segmentada: siete pruebas
+## Red plana y segmentación
 
-| # | Comprobación | Salida registrada | Estado |
-|---:|---|---|---|
-| 1 | `web` no resuelve `db` | sin direcciones; código 2 | Correcta |
-| 2 | `web` no conecta a `172.28.20.20:5432` | `exit=1` | Correcta |
-| 3 | `api` conecta a PostgreSQL | `API -> DB OK` | Correcta |
-| 4 | `web.local` | `172.28.10.10` | Correcta |
-| 5 | `api.local` | `172.28.10.20` | Correcta |
-| 6 | `db.local` | `172.28.20.20` | Correcta |
-| 7 | web por HTTP | `200` en `127.0.0.1:8080` | Correcta |
+La red plana demostró el problema de exposición: `web-planos` conectó a `db:5432`. La app segmentada mantiene `web` en `front`, `db` solo en `back` (`Internal=true`) y `api` como puente entre ambas. La DB no publica puertos al host.
 
-La inspección registrada indica `back` con `Internal=true` y PostgreSQL sin puertos publicados. Los servicios `web`, `api` y `db` llegaron a `healthy`; `dnsmasq` estaba en ejecución.
+| # | Comprobación de la guía | Resultado observado |
+|---:|---|---|
+| 1 | `web` no resuelve `db` | sin salida; código `2`. |
+| 2 | `web` no conecta a `172.28.20.20:5432` | `exit=1`. |
+| 3 | `api` conecta a `172.28.20.20:5432` | `API -> DB OK`. |
+| 4 | `web.local` consultado en `172.28.10.53` | `172.28.10.10`. |
+| 5 | `api.local` consultado en `172.28.10.53` | `172.28.10.20`. |
+| 6 | `db.local` consultado en `172.28.10.53` desde `api` | `172.28.20.20`. |
+| 7 | HTTP en `127.0.0.1:8080` | `200`. |
 
-## Gateway y Portainer en navegador
+El contenedor `dnsmasq` sirve estos nombres explícitamente; las pruebas DNS usan el servidor `172.28.10.53`, tal como prescribe la guía. `web` no resuelve el nombre Docker `db`, que es la comprobación de aislamiento de la guía.
 
-La transcripción inicial registró estos fallos del gateway antes de su corrección:
+## Gateway y Portainer
 
-```text
-sin auth -> 401
-con auth -> 500
-app -> 500
-api via web -> 500
-portainer via gateway -> 500
-```
+La primera validación del gateway tuvo fallos: sin credenciales devolvía `401`, mientras las rutas autenticadas llegaron a devolver `500`. Se corrigió la configuración y nginx registró `200` para `/`, `/api/health` y la app. Antes de inicializar el administrador de Portainer, `/portainer/` redirigía a la página de timeout con `307`. Después de que el usuario creó el administrador, la verificación actual de `/portainer/` por gateway registró `200`.
 
-La pantalla mostró inicialmente un timeout de seguridad. Tras forzar la recreación, Swarm reportó `1/1`; el usuario creó el administrador inicial. El asistente permitió conectar una entrada `Swarm local`, pero se retiró porque duplicaba `primary`. No se registra la contraseña. Antes de esa inicialización, `/portainer/` devolvió 307 a `/timeout.html`; esa ruta aún necesita una nueva verificación después de crear el administrador.
+En la última verificación, la ruta sin credenciales volvió a registrar `401`; con Basic Auth, los logs de nginx registraron `200` en `127.0.0.1:9000/`, `127.0.0.1:8088/` y `127.0.0.1:9090/portainer/`. La credencial del gateway queda solo en el archivo local ignorado por Git. El volumen `portainer_portainer_data` no se eliminó ni recreó. La cuenta de administrador de Portainer fue creada por el usuario; ninguna contraseña se guardó en el repositorio.
 
-Las imágenes en [`evidencias/portainer/`](../evidencias/portainer/) son referencias copiadas de la guía fuente, no capturas de este host. Faltan capturas actuales de servicios, redes y nodos; el servicio permanece `1/1` y el entorno existente `primary` aparece `Up`.
+La automatización de navegador local está deshabilitada en la configuración de Work, así que no fue posible guardar capturas actuales de las vistas Services, Networks y Nodes. Los PNG de `evidencias/portainer/` son referencias de la guía. Para cerrar este punto, faltan capturas auténticas de Portainer en esta ejecución.
 
-## Fallos y correcciones registradas
+## Fallos observados y correcciones
 
-1. **Subredes solapadas:** la creación inicial de `lab14-segmentado_back` falló porque el rango ya estaba ocupado por redes Lab8 vacías. Se retiraron esas redes y el despliegue posterior creó las dos redes segmentadas.
-2. **Gateway:** la prueba inicial registró 500 con credenciales; se modificó la configuración. La validación posterior confirmó 401 sin credenciales y 200 autenticado para la app y `/api/health`. La única respuesta registrada de `/portainer/` es 307 antes de crear el administrador de Portainer; queda pendiente volver a probar esa ruta.
-3. **Swarm/Portainer:** los primeros comandos Docker de esta sesión devolvieron `permission denied` al acceder a `/var/run/docker.sock`. Con acceso elevado se forzó la recreación; el usuario creó el administrador inicial y el entorno existente `primary` quedó disponible. El volumen se conservó.
+1. **Solapamiento de subredes:** la primera creación de `lab14-segmentado_back` falló porque redes Lab8 vacías ocupaban los rangos. Se retiraron esas redes y el despliegue posterior creó `front` y `back`.
+2. **Gateway:** las primeras solicitudes autenticadas devolvieron `500`; se corrigió la configuración y nginx confirmó `200`. La ruta de Portainer dio `307` antes de crear el usuario; tras inicializarlo, se volvió a probar y dio `200`.
+3. **Worker:** el primer intento no pudo alcanzar la dirección obsoleta del manager y expiró. La VM se unió por el endpoint NAT de QEMU y una regla temporal local a la VM; el resultado final muestra dos nodos `Ready` y el agente `2/2`.
+4. **Cliente de verificación HTTP:** BusyBox `wget` no admite `--password`; se descartó esa prueba y se repitió con una cabecera Basic generada en memoria. La credencial local se rotó y nginx confirmó las respuestas finales. Ninguna clave se incorporó a las evidencias.
 
-## Higiene de la entrega
+## Higiene y artefactos pendientes
 
-El `.env` y `infra/gateway/.htpasswd` existen solo como archivos locales ignorados por Git. El `.env` contiene la clave de PostgreSQL y no debe añadirse, imprimirse ni copiarse a evidencias. La transcripción usa una variable para la clave del gateway, sin revelar su valor.
-
-La repetición de las siete pruebas y el detalle de los límites pendientes están en [`evidencias/validacion-final-2026-12-01.md`](../evidencias/validacion-final-2026-12-01.md).
-
-La captura de las vistas actuales de Portainer sigue pendiente. El entorno de automatización del navegador dejó de permitir acceso local durante esta continuación, por lo que no se sustituyeron las referencias de la guía por capturas fabricadas.
+`.env`, `infra/gateway/.htpasswd`, la clave de gateway y la llave privada de la VM no forman parte de la entrega. El volumen de Portainer se conservó. Las capturas actuales de Portainer siguen pendientes; las imágenes de referencia no deben presentarse como capturas de esta ejecución.
